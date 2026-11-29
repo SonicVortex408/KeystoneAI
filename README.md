@@ -6,7 +6,11 @@
 
 KEYSTONE AI turns a career goal into a personal development plan. It reads a student's **real evidence** (GitHub repositories, accepted Codeforces solves, skill checks and project work), maps it onto a skill tree, measures the gap to a target role, and uses AI to plan a roadmap, projects and opportunities that close that gap. The AI plans and explains, but it **never invents progress**: every skill status is computed from evidence.
 
-![Landing](docs/screens/01-landing.png)
+**Live app:** https://keystone-ai-nine.vercel.app
+
+**Demo video (4:56):** [docs/demo/keystone-ai-demo.mp4](docs/demo/keystone-ai-demo.mp4)
+
+[![Landing](docs/screens/01-landing.png)](docs/demo/keystone-ai-demo.mp4)
 
 ## The six experiences
 
