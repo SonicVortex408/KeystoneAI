@@ -79,6 +79,15 @@ npm test         # mastery, gap ordering, inference and planner tests
 npm run build
 ```
 
+## Deploy (Vercel)
+
+Live: **https://keystone-ai-nine.vercel.app**
+
+1. In Vercel → Project → Settings → Environment Variables, add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `GEMINI_API_KEY` (optionally `GITHUB_TOKEN`), then redeploy. `NEXT_PUBLIC_*` values are baked in at build time, so a redeploy is required.
+2. In Supabase → Authentication → URL Configuration, set the Site URL to your Vercel URL and add `https://<your-domain>/auth/callback` to Redirect URLs.
+
+Deploy from the CLI with `npx vercel deploy --prod`, or connect the GitHub repository in Vercel for automatic deploys on every push.
+
 ## Prior work
 
 The skill-tree and mastery logic are adapted from my earlier projects **CuteCode** (Knowledge Garden graph, gap tiers, project build paths, GitHub/Codeforces importers, India opportunities data) and **TheCipher** (evidence-based mastery ladder, Gemini model picker with fallback, rate limiting / access guard). All other code is new for this project.
