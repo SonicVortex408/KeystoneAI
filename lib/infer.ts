@@ -130,3 +130,13 @@ export function inferFromCodeforces(cf: CfSummary): EvidenceItem[] {
     ...[...lang].map(([skillId, n]) => ({ id: `cf:lang:${skillId}`, skillId, source: "codeforces" as const, strength: band(n), label: `${n} accepted submissions`, detail: "Submitted in this language on Codeforces.", url, at: now() })),
   ];
 }
+
+/** Accept a bare handle or a pasted profile URL (github.com/x, codeforces.com/profile/x). */
+export function normalizeHandle(input: string) {
+  return input
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/^(www\.)?(github\.com|codeforces\.com\/profile)\//i, "")
+    .replace(/^@/, "")
+    .split(/[/?#]/)[0];
+}

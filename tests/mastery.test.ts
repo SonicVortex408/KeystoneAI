@@ -60,3 +60,10 @@ test("rule-based roadmap only schedules real skills", () => {
   assert.ok(plan.phases.length > 0);
   for (const p of plan.phases) for (const s of p.skills) assert.ok(SKILL_BY_ID[s]);
 });
+
+test("profile URLs are accepted as handles", async () => {
+  const { normalizeHandle } = await import("../lib/infer.ts");
+  assert.equal(normalizeHandle("https://codeforces.com/profile/riyapataskar"), "riyapataskar");
+  assert.equal(normalizeHandle("github.com/SonicVortex408/"), "SonicVortex408");
+  assert.equal(normalizeHandle(" @tourist "), "tourist");
+});

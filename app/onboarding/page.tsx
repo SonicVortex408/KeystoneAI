@@ -13,6 +13,7 @@ import { ROLE_BY_ID, ROLES, roleSkills } from "@/lib/roles";
 import { skillLabel } from "@/lib/skills";
 import { useStore } from "@/lib/store";
 import { useMounted } from "@/lib/useKeystone";
+import { normalizeHandle } from "@/lib/useImport";
 import { useAuth } from "@/lib/supabase/sync";
 
 type Import = { state: "idle" | "loading" | "done" | "error"; message?: string; count?: number };
@@ -36,7 +37,7 @@ export default function Onboarding() {
   const role = st.roleId ? ROLE_BY_ID[st.roleId] : null;
 
   async function importFrom(kind: "github" | "codeforces") {
-    const handle = (kind === "github" ? st.github : st.codeforces).trim();
+    const handle = normalizeHandle(kind === "github" ? st.github : st.codeforces);
     const set = kind === "github" ? setGh : setCf;
     if (!handle) return;
     set({ state: "loading" });

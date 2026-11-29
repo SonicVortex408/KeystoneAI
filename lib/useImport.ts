@@ -3,6 +3,9 @@
 import { useState } from "react";
 import type { EvidenceItem } from "./mastery";
 import { useStore } from "./store";
+import { normalizeHandle } from "./infer";
+
+export { normalizeHandle };
 
 export type ImportState = { state: "idle" | "loading" | "done" | "error"; message?: string; count?: number };
 
@@ -11,7 +14,7 @@ export function useImport(kind: "github" | "codeforces") {
   const [s, set] = useState<ImportState>({ state: "idle" });
   const replace = useStore((x) => x.replaceEvidence);
   async function run(handle: string) {
-    handle = handle.trim();
+    handle = normalizeHandle(handle);
     if (!handle) return;
     set({ state: "loading" });
     try {
