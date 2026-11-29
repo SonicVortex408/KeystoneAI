@@ -14,6 +14,7 @@ import { DEMO_EVIDENCE, DEMO_ROLE } from "@/lib/demo";
 import { allStates, RULES } from "@/lib/mastery";
 import { ROLE_BY_ID } from "@/lib/roles";
 import { useStore } from "@/lib/store";
+import { useAuth } from "@/lib/supabase/sync";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -36,6 +37,7 @@ export default function Landing() {
   const root = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const loadDemo = useStore((s) => s.loadDemo);
+  const signedIn = useAuth((s) => s.status === "signed-in");
   const states = useMemo(() => allStates(DEMO_EVIDENCE), []);
 
   useGSAP(
@@ -73,7 +75,10 @@ export default function Landing() {
           <a href="#platform" className="hover:text-ink">Platform</a>
           <a href="#evidence" className="hover:text-ink">Evidence</a>
         </nav>
-        <Link href="/onboarding" className="rounded-[10px] border border-line-strong px-4 py-2 text-sm hover:border-ice/50">Get started</Link>
+        <div className="flex items-center gap-2">
+          {!signedIn && <Link href="/login" className="rounded-[10px] px-4 py-2 text-sm text-muted hover:text-ink">Sign in</Link>}
+          <Link href={signedIn ? "/dashboard" : "/onboarding"} className="rounded-[10px] border border-line-strong px-4 py-2 text-sm hover:border-ice/50">{signedIn ? "Open workspace" : "Get started"}</Link>
+        </div>
       </header>
 
       {/* Hero */}

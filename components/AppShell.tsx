@@ -8,6 +8,8 @@ import { useEffect } from "react";
 import { useStore } from "@/lib/store";
 import { useMounted } from "@/lib/useKeystone";
 import { ROLE_BY_ID } from "@/lib/roles";
+import { useAuth } from "@/lib/supabase/sync";
+import { AccountMenu } from "./AccountMenu";
 import { Logo } from "./Logo";
 import { Badge, cx } from "./ui";
 
@@ -25,10 +27,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const mounted = useMounted();
   const { roleId, name, demo } = useStore();
+  const auth = useAuth();
+  // Local mode: no Supabase configured. Otherwise you need an account (or the demo profile).
+  const waiting = auth.status === "loading" || (auth.status === "signed-in" && !auth.loaded && !demo);
+  const needsLogin = auth.status === "signed-out" && !demo;
   useEffect(() => {
-    if (mounted && !roleId) router.replace("/onboarding");
-  }, [mounted, roleId, router]);
-  if (!mounted || !roleId) return <div className="min-h-screen bg-navy" />;
+    if (!mounted || waiting) return;
+    if (needsLogin) router.replace(`/login?next=${encodeURIComponent(path)}`);
+    else if (!roleId) router.replace("/onboarding");
+  }, [mounted, waiting, needsLogin, roleId, router, path]);
+  if (!mounted || waiting || needsLogin || !roleId) return <ShellLoading />;
   const role = ROLE_BY_ID[roleId];
   const initials = (name || "You").slice(0, 2).toUpperCase();
 
@@ -73,7 +81,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Bell size={16} />
               <span className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-electric" />
             </button>
-            <div className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-electric to-ice text-xs font-semibold text-navy">{initials}</div>
+            <AccountMenu initials={initials} />
           </div>
         </header>
         {/* Mobile nav */}
@@ -88,6 +96,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </motion.main>
         </AnimatePresence>
       </div>
+    </div>
+  );
+}
+
+function ShellLoading() {
+  return (
+    <div className="grid min-h-screen place-items-center bg-navy">
+      <motion.div animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 1.6, repeat: Infinity }}>
+        <Logo compact />
+      </motion.div>
     </div>
   );
 }

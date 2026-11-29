@@ -35,9 +35,34 @@ Self-reported skills are shown (in amber) but never count toward readiness.
 
 ## Stack
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · **GSAP** (blueprint reveal, skill-tree drawing, ScrollTrigger landing, roadmap timeline) · **Framer Motion** (navigation, drawers, modals, cards, layout transitions) · Recharts · Zod · Gemini (`@google/genai`) with model fallback · Zustand (local persistence) · Lucide icons · Geist + Inter.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · **Supabase** (Auth + Postgres with row-level security) · **GSAP** (blueprint reveal, skill-tree drawing, ScrollTrigger landing, roadmap timeline) · **Framer Motion** (navigation, drawers, modals, cards, layout transitions) · Recharts · Zod · Gemini (`@google/genai`) with model fallback · Zustand (local-first store, synced to Supabase) · Lucide icons · Geist + Inter.
 
 GSAP and Framer Motion never animate the same DOM properties: GSAP owns the SVG timelines, and Framer Motion owns the interactive UI.
+
+## Accounts and database (Supabase)
+
+Sign in with **GitHub** (which also pre-fills your handle for evidence import) or an **email link / one-time code**. Each user's data lives in Postgres, protected by row-level security:
+
+| Table | Holds |
+|---|---|
+| `profiles` | name, target role, GitHub / Codeforces handles, hours per week (created automatically on sign-up) |
+| `evidence` | every piece of skill evidence: source, strength, label, link, date |
+| `project_steps` | completed Project Bloom build steps |
+| `saved_opportunities` | bookmarked programmes |
+| `roadmaps` | the latest AI or rule-based roadmap |
+
+The app is local-first: the UI reads an in-browser store, and `lib/supabase/sync.ts` loads your rows on sign-in and pushes row-level diffs after each change (it keeps working offline and syncs when you reconnect). If you used Keystone before signing in, that work is uploaded to your new account. The demo profile is never saved to an account.
+
+**Setup**
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. In the SQL editor, run [`supabase/migrations/0001_keystone_schema.sql`](supabase/migrations/0001_keystone_schema.sql).
+3. Authentication → URL Configuration: set the Site URL to your deployed URL, and add `http://localhost:3000/auth/callback` and `https://<your-domain>/auth/callback` to Redirect URLs.
+4. Authentication → Providers → GitHub: enable it with a GitHub OAuth app whose callback is `https://<project-ref>.supabase.co/auth/v1/callback`.
+5. Optional: to sign in by code as well as by link, add `{{ .Token }}` to the Magic Link email template.
+6. Put `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local`.
+
+Without these variables, Keystone runs in **local mode**: no sign-in, and everything stays in the browser.
 
 ## Run it
 

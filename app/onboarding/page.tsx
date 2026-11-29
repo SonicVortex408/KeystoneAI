@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Code2, GitBranch, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BlueprintReveal } from "@/components/BlueprintReveal";
 import { Logo } from "@/components/Logo";
 import { Badge, Button, cx } from "@/components/ui";
@@ -13,6 +13,7 @@ import { ROLE_BY_ID, ROLES, roleSkills } from "@/lib/roles";
 import { skillLabel } from "@/lib/skills";
 import { useStore } from "@/lib/store";
 import { useMounted } from "@/lib/useKeystone";
+import { useAuth } from "@/lib/supabase/sync";
 
 type Import = { state: "idle" | "loading" | "done" | "error"; message?: string; count?: number };
 
@@ -25,8 +26,13 @@ export default function Onboarding() {
   const [cf, setCf] = useState<Import>({ state: "idle" });
   const [done, setDone] = useState(false);
   const states = useMemo(() => allStates(st.evidence), [st.evidence]);
+  const auth = useAuth();
+  const waiting = auth.status === "loading" || (auth.status === "signed-in" && !auth.loaded);
+  useEffect(() => {
+    if (mounted && auth.status === "signed-out") router.replace("/login?next=/onboarding");
+  }, [mounted, auth.status, router]);
 
-  if (!mounted) return <div className="min-h-screen bg-navy" />;
+  if (!mounted || waiting || auth.status === "signed-out") return <div className="min-h-screen bg-navy" />;
   const role = st.roleId ? ROLE_BY_ID[st.roleId] : null;
 
   async function importFrom(kind: "github" | "codeforces") {
