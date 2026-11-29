@@ -9,7 +9,7 @@ import { Logo, Mark } from "@/components/Logo";
 import { Button } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { supabase } from "@/lib/supabase/client";
-import { supabaseConfigured } from "@/lib/supabase/config";
+import { SUPABASE_KEY, SUPABASE_URL, supabaseConfigured } from "@/lib/supabase/config";
 import { useAuth } from "@/lib/supabase/sync";
 
 function Login() {
@@ -23,6 +23,15 @@ function Login() {
   const [busy, setBusy] = useState<"github" | "email" | "code" | null>(null);
   const [error, setError] = useState<string | null>(params.get("error"));
   const next = params.get("next") ?? "/dashboard";
+  // Ask Supabase which providers are on, so a disabled one never sends people to a raw error page.
+  const [githubOn, setGithubOn] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!supabaseConfigured) return;
+    fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } })
+      .then((r) => r.json())
+      .then((d: { external?: Record<string, boolean> }) => setGithubOn(Boolean(d.external?.github)))
+      .catch(() => setGithubOn(true));
+  }, []);
 
   useEffect(() => {
     if (!supabaseConfigured) router.replace("/onboarding");
@@ -86,10 +95,10 @@ function Login() {
           <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">Welcome to Keystone.</h1>
           <p className="mt-2 text-sm text-muted">New here? Signing in creates your account.</p>
 
-          <Button onClick={github} disabled={busy !== null} className="mt-8 w-full !bg-white py-3 !text-navy hover:!bg-white/90">
+          <Button onClick={github} disabled={busy !== null || githubOn === false} className="mt-8 w-full !bg-white py-3 !text-navy hover:!bg-white/90">
             {busy === "github" ? <Loader2 size={16} className="animate-spin" /> : <GitBranch size={16} />} Continue with GitHub
           </Button>
-          <p className="mt-2 text-center text-[11px] text-dim">Signing in with GitHub also pre-fills your handle for evidence import.</p>
+          <p className="mt-2 text-center text-[11px] text-dim">{githubOn === false ? "GitHub sign-in isn't enabled for this deployment yet — use email below." : "Signing in with GitHub also pre-fills your handle for evidence import."}</p>
 
           <div className="my-7 flex items-center gap-3 text-[11px] tracking-wider text-dim uppercase"><span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" /></div>
 
