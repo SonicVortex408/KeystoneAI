@@ -10,7 +10,7 @@ KEYSTONE AI turns a career goal into a personal development plan. It reads a stu
 
 **Demo video (4:56):** [docs/demo/keystone-ai-demo.mp4](docs/demo/keystone-ai-demo.mp4)
 
-[![Landing](docs/screens/01-landing.png)](docs/demo/keystone-ai-demo.mp4)
+[![Career Blueprint Reveal — click to watch the full demo](docs/demo/blueprint-reveal.gif)](docs/demo/keystone-ai-demo.mp4)
 
 ## The six experiences
 
