@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1220;
+  --color-navy-deep: #070c17;
+  --color-surface: #151f33;
+  --color-surface-2: #1b2740;
+  --color-electric: #397bff;
+  --color-ice: #8eb4ff;
+  --color-ink: #ffffff;
+  --color-muted: #8a97b2;
+  --color-dim: #5c6884;
+  --color-line: rgb(142 180 255 / 0.11);
+  --color-line-strong: rgb(142 180 255 / 0.22);
+  --color-good: #5fd4a4;
+  --color-warn: #f2b65a;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-card: 14px;
+}
+
+:root { color-scheme: dark; }
+
+html, body {
+  background: var(--color-navy);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection { background: rgb(57 123 255 / 0.35); }
+
+/* Quiet blueprint grid used behind hero areas. */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgb(142 180 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(142 180 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.card {
+  background: linear-gradient(180deg, rgb(27 39 64 / 0.72), rgb(21 31 51 / 0.72));
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ice);
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(142 180 255 / 0.15); border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
