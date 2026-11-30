@@ -11,7 +11,7 @@ The AI plans and explains. It **never invents progress**: every skill status and
 | | |
 |---|---|
 | **Live app** | https://keystone-ai-nine.vercel.app |
-| **Demo video** (4:56, screen recording) | [docs/demo/keystone-ai-demo.mp4](docs/demo/keystone-ai-demo.mp4) |
+| **Demo video** (2:54, narrated walkthrough) | [docs/demo/keystone-ai-demo.mp4](docs/demo/keystone-ai-demo.mp4) |
 | **Try it without an account** | Open the live app → **Explore a demo profile** |
 
 [![Career Blueprint Reveal — click to watch the full demo](docs/demo/blueprint-reveal.gif)](docs/demo/keystone-ai-demo.mp4)
@@ -40,7 +40,7 @@ Keystone answers three questions with evidence:
 
 ## Feature walkthrough
 
-The GIFs below are cut from the [demo video](docs/demo/keystone-ai-demo.mp4) of the deployed app, sped up slightly. Click any GIF to open the full recording.
+The GIFs below are cut from a screen recording of the deployed app, sped up slightly. For the narrated walkthrough, watch the [demo video](docs/demo/keystone-ai-demo.mp4).
 
 ### 1. Landing page — the Career Blueprint concept
 
@@ -111,7 +111,7 @@ Then **Enter your workspace** transitions into the dashboard.
 - Toggle **My role path / Everything**.
 - **Click a skill** to open the evidence drawer: status, every piece of evidence with source and strength, points to the next level, what it **builds on** and **unlocks**, and how to close the gap (skill check, matching projects, a free learning resource).
 
-> The Knowledge Garden isn't in the screen recording; this GIF was captured from the same app using the demo profile.
+> This GIF was captured from the same app using the demo profile.
 
 ### 8. Skill checks — prove it in under a minute
 
